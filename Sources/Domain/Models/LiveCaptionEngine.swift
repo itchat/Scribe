@@ -23,6 +23,13 @@ public enum LiveCaptionEngine: String, Codable, Sendable, CaseIterable {
     /// any two of the three. ~999 MB compressed.
     case paraformerTrilingual = "Paraformer zh-yue-en"
 
+    /// Cohere Transcribe 2.0 Nano (CoreML, Neural Engine) driven by Silero
+    /// VAD segmentation + a partial refresh about once a second. The model
+    /// has no streaming mode, so this is pseudo-streaming like the Qwen3
+    /// engines, but without an LLM backbone or MLX: 14 languages, native
+    /// punctuation, Mandarin/English code-switching.
+    case cohereTranscribe2Nano = "Cohere Transcribe 2 Nano"
+
     /// Qwen3-ASR 0.6B (MLX 4-bit) driven by Silero VAD segmentation +
     /// per-segment partial refresh every ~1 s. Multilingual end-to-end
     /// LLM-backbone ASR with native punctuation/ITN/code-switching.
@@ -41,6 +48,7 @@ public enum LiveCaptionEngine: String, Codable, Sendable, CaseIterable {
         case .nemotron:             return "Nemotron 0.6B (English, fast)"
         case .zipformerZhXLarge:    return "Zipformer zh-XLarge (Mandarin-focused, larger)"
         case .paraformerTrilingual: return "Paraformer zh-yue-en (Mandarin + Cantonese + English)"
+        case .cohereTranscribe2Nano: return "Cohere Transcribe 2 Nano (multilingual, punctuation, Neural Engine)"
         case .qwen3ASRSmall:        return "Qwen3-ASR 0.6B (multilingual, punctuation, MLX)"
         case .qwen3ASRLarge:        return "Qwen3-ASR 1.7B (multilingual, higher quality, MLX)"
         }
@@ -52,6 +60,8 @@ public enum LiveCaptionEngine: String, Codable, Sendable, CaseIterable {
         case .nemotron:             return "~700 MB"
         case .zipformerZhXLarge:    return "~570 MB"
         case .paraformerTrilingual: return "~999 MB"
+        // Shared with the offline engine's download; the CoreML VAD is ~2 MB.
+        case .cohereTranscribe2Nano: return "~560 MB"
         // Qwen3-ASR 4-bit MLX checkpoints + Silero VAD (~40 MB) co-load.
         case .qwen3ASRSmall:        return "~380 MB"
         case .qwen3ASRLarge:        return "~740 MB"
@@ -68,6 +78,7 @@ public enum LiveCaptionEngine: String, Codable, Sendable, CaseIterable {
         case .nemotron:             return 700 * 1_048_576
         case .zipformerZhXLarge:    return 570 * 1_048_576
         case .paraformerTrilingual: return 999 * 1_048_576
+        case .cohereTranscribe2Nano: return 510 * 1_048_576
         case .qwen3ASRSmall:        return 420 * 1_048_576
         case .qwen3ASRLarge:        return 780 * 1_048_576
         }
@@ -79,7 +90,7 @@ public enum LiveCaptionEngine: String, Codable, Sendable, CaseIterable {
     public var isHeavyweight: Bool {
         switch self {
         case .qwen3ASRSmall, .qwen3ASRLarge: return true
-        case .nemotron, .zipformerZhXLarge, .paraformerTrilingual: return false
+        case .nemotron, .zipformerZhXLarge, .paraformerTrilingual, .cohereTranscribe2Nano: return false
         }
     }
 }

@@ -26,7 +26,7 @@ let package = Package(
         // next minor rather than `from:` — `from: "0.9.0"` silently allowed
         // anything below 1.0 and would jump two minor series on any
         // unattended `swift package update`.
-        .package(url: "https://github.com/FluidInference/FluidAudio.git", .upToNextMinor(from: "0.15.5")),
+        .package(url: "https://github.com/FluidInference/FluidAudio.git", .upToNextMinor(from: "0.18.7")),
         // soniqo/speech-swift exposes Qwen3-ASR (0.6B + 1.7B) on Apple Silicon
         // via MLX-Swift. The package itself targets macOS 15 (uses MLState API),
         // so all call sites are gated with `@available(macOS 15, *)` and our
