@@ -102,9 +102,9 @@ struct ConfigServiceTests {
 
     @Test("A new service starts from what the store holds")
     func initLoadsFromStore() {
-        let store = InMemoryConfigStore(AppConfig(offlineASREngine: .qwen3_0_6B))
+        let store = InMemoryConfigStore(AppConfig(offlineASREngine: .cohereTranscribe2Nano))
         let service = ConfigService(store: store)
 
-        #expect(service.config.offlineASREngine == .qwen3_0_6B)
+        #expect(service.config.offlineASREngine == .cohereTranscribe2Nano)
     }
 }

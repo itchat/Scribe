@@ -335,14 +335,16 @@ final class ProcessingViewModel {
     /// so `VideoPipeline` stays decoupled from concrete implementations.
     ///
     /// `ASRModelService` keeps its Parakeet-specific download UI; the
-    /// Qwen3 variants self-download on first transcription and report
+    /// Cohere and Qwen3 engines self-download on first transcription and report
     /// progress through the per-item `ProgressReporter`.
     private func makeRecognizer(for engine: OfflineASREngine) -> any SpeechRecognizing {
         switch engine {
         case .parakeetV2:
             return modelService.speechRecognizer
-        case .qwen3_0_6B:
-            return Qwen3OfflineRecognizer(size: .b0_6)
+        case .cohereTranscribe2Nano:
+            return CohereOfflineRecognizer(variant: .nano)
+        case .cohereTranscribe2:
+            return CohereOfflineRecognizer(variant: .large)
         case .qwen3_1_7B:
             return Qwen3OfflineRecognizer(size: .b1_7)
         }

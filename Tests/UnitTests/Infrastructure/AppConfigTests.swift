@@ -284,13 +284,25 @@ struct AppConfigTests {
         #expect(decoded.offlineASREngine == .qwen3_1_7B)
     }
 
-    @Test("Decoding JSON with offlineASREngine = Qwen3 0.6B preserves the choice")
-    func decodeOfflineASREngineQwen3Small() throws {
+    @Test("Decoding JSON with offlineASREngine = Cohere Transcribe 2 Nano preserves the choice")
+    func decodeOfflineASREngineCohereNano() throws {
         var original = AppConfig()
-        original.offlineASREngine = .qwen3_0_6B
+        original.offlineASREngine = .cohereTranscribe2Nano
         let data = try JSONEncoder().encode(original)
         let decoded = try JSONDecoder().decode(AppConfig.self, from: data)
-        #expect(decoded.offlineASREngine == .qwen3_0_6B)
+        #expect(decoded.offlineASREngine == .cohereTranscribe2Nano)
+    }
+
+    @Test("A config that stored the retired Qwen3 0.6B engine still loads, on Cohere Transcribe 2 Nano")
+    func decodeRetiredQwen3SmallMigrates() throws {
+        var original = AppConfig()
+        original.offlineASREngine = .cohereTranscribe2Nano
+        let encoded = String(decoding: try JSONEncoder().encode(original), as: UTF8.self)
+        let legacy = encoded.replacingOccurrences(of: "Cohere Transcribe 2 Nano", with: "Qwen3 ASR 0.6B")
+        #expect(legacy != encoded)
+
+        let decoded = try JSONDecoder().decode(AppConfig.self, from: Data(legacy.utf8))
+        #expect(decoded.offlineASREngine == .cohereTranscribe2Nano)
     }
 
     // MARK: - Full disk round-trip for every Settings-editable field
